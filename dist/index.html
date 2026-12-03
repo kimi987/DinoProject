@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="旋转、缩放浏览整座恐龙谷，进入三角龙林地步行游览。"><title>恐龙谷 · 实时 3D 验收版</title><link rel="stylesheet" href="game.css"><script type="module" src="game.mjs"></script></head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="crest" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M7 26l8-13 4 5 6-9 9 17H7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 31h27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="eyebrow">DINOSAUR VALLEY</div><h1>恐龙谷<span>园区导览</span></h1></div></div><div class="release"><i></i> 3D 验收版 <b>01</b></div></header>
+<div class="workspace">
+<section class="viewport" id="viewport" aria-label="实时 3D 场景">
+<canvas id="park" tabindex="0" aria-label="恐龙谷 3D 画布" aria-describedby="shortcuts"></canvas>
+<div class="hud"><span class="dot"></span><span id="cameraMode">全园俯视</span></div>
+<div class="compass" id="compass" aria-hidden="true"><strong>N</strong><span>◆</span></div>
+<div id="pins" aria-label="地图展区"></div>
+<div id="crosshair" aria-hidden="true" hidden>+</div>
+<div id="pad" class="pad" aria-label="步行方向" hidden><button type="button" aria-label="向前" data-dx="0" data-dz="1">↑</button><button type="button" aria-label="向左" data-dx="-1" data-dz="0">←</button><button type="button" aria-label="向后" data-dx="0" data-dz="-1">↓</button><button type="button" aria-label="向右" data-dx="1" data-dz="0">→</button></div>
+<div id="orbit" class="orbit" aria-label="全园镜头"><button type="button" id="rotateLeft" aria-label="向左旋转" title="向左旋转">↶</button><button type="button" id="rotateRight" aria-label="向右旋转" title="向右旋转">↷</button><button type="button" id="reset">重置俯视</button></div>
+<div class="notice" id="notice" role="status" hidden></div>
+</section>
+<aside class="sidebar" aria-label="展区列表">
+<div class="asideIntro"><span class="eyebrow">PARK EXHIBITS</span><h2>选择展区</h2><p>点击地图或下方列表，定位到展区。</p></div>
+<div id="list" class="exhibits"></div>
+<div id="selected" class="selected" aria-live="polite"><div id="selectedTag" class="eyebrow"></div><h3 id="selectedName"></h3><p id="selectedDesc"></p><button type="button" id="walk">步行游览</button><button type="button" id="back" hidden>返回全园</button></div>
+</aside>
+</div>
+<footer><span id="shortcuts">拖动旋转 · 滚轮缩放 · 点击展区定位</span><span id="prototype">实时低模 · 四个展区</span></footer>
+</main></body></html>
